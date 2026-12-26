@@ -1,0 +1,32 @@
+# Garde la dernière APK de Liftora à une adresse qui n'expire pas : les liens d'Expo s'arrêtent au bout de deux semaines.
+# Nouvelle APK : changer « version » et « source » dans apk.json. La page « rejoindre » donne toujours la dernière publication.
+name: Publier l'APK
+on:
+  push:
+    branches: [main]
+    paths: [apk.json]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger et contrôler
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version apk.json)"; paquet="$(jq -r .paquet apk.json)"
+          curl -fL --retry 3 --proto '=https' -o liftora.apk "$(jq -r .source apk.json)"
+          outils="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$outils/apksigner" verify liftora.apk
+          "$outils/aapt2" dump badging liftora.apk | head -1 | tee infos.txt
+          grep -qF "name='$paquet'" infos.txt
+          grep -qF "versionName='$version'" infos.txt
+          sha256sum liftora.apk; ls -l liftora.apk
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "android-$VERSION" >/dev/null 2>&1 && gh release upload "android-$VERSION" liftora.apk --clobber \
+            || gh release create "android-$VERSION" liftora.apk --latest --title "Liftora $VERSION pour Android" --notes "Version d’essai."

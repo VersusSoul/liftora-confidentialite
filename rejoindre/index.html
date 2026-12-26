@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liftora</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Tes séances, tes progrès et tes amis. Pour iPhone et Android.">
+<meta property="og:title" content="Rejoins-moi sur Liftora">
+<meta property="og:description" content="Tes séances, tes progrès et tes amis. Pour iPhone et Android.">
+<meta property="og:image" content="https://versussoul.github.io/liftora-confidentialite/rejoindre/logo.png">
+<meta property="og:url" content="https://versussoul.github.io/liftora-confidentialite/rejoindre/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<!--
+  La page que les amis s'envoient. L'adresse finit par #CODE quand elle vient de Social : ce qui suit le # n'est jamais envoyé au serveur.
+  Les deux liens d'installation sont ici et nulle part ailleurs : on les change ici, et les invitations déjà envoyées suivent.
+-->
+<style>
+@font-face { font-family: Gabarito; src: url(gabarito-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Gabarito; src: url(gabarito-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root { color-scheme: light dark; --fond: #F4F8E8; --carte: #fff; --creux: #E3E8D6; --texte: #14180F; --doux: #575D4F; --pastel: #DCEFA3; --encre: #1A2010; --lien: #45580D; }
+@media (prefers-color-scheme: dark) { :root { --fond: #12150D; --carte: #1E2317; --creux: #2B3122; --texte: #F3F6EA; --doux: #B1B8A3; --lien: #DCEFA3; } }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--fond); color: var(--texte); font: 400 18px/1.4 Gabarito, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 460px; margin: 0 auto; padding: max(32px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+header { display: grid; justify-items: center; text-align: center; gap: 10px; padding-bottom: 8px; }
+header img { width: 92px; height: 92px; border-radius: 22px; }
+h1 { font-size: 34px; line-height: 1.12; letter-spacing: -.6px; text-wrap: balance; margin-top: 6px; }
+h2 { font-size: 21px; line-height: 1.25; }
+.doux { color: var(--doux); }
+.choix { display: flex; background: var(--creux); border-radius: 28px; padding: 4px; }
+.choix button { flex: 1; min-height: 48px; border: 0; border-radius: 24px; background: none; color: var(--doux); font: 700 18px Gabarito, system-ui, sans-serif; cursor: pointer; }
+.choix button[aria-pressed=true] { background: var(--carte); color: var(--texte); }
+section { background: var(--carte); border-radius: 28px; padding: 20px; display: grid; gap: 12px; }
+section > div { display: grid; gap: 3px; }
+.bouton { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 8px 18px; border: 0; border-radius: 28px; background: var(--pastel); color: var(--encre); font: 700 19px/1.2 Gabarito, system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.bouton.calme { background: var(--creux); color: var(--texte); }
+.code { font-size: 32px; font-weight: 700; letter-spacing: 1.5px; text-align: center; user-select: all; -webkit-user-select: all; }
+footer { text-align: center; font-size: 16px; padding: 4px 12px; display: grid; gap: 10px; }
+a { color: var(--lien); }
+:focus-visible { outline: 3px solid var(--lien); outline-offset: 3px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.png" alt="" width="92" height="92">
+    <h1 data-t="titre">Installe Liftora</h1>
+    <p class="doux" data-t="intro">Tes séances, tes progrès et tes amis. Version d’essai, gratuite.</p>
+  </header>
+
+  <div class="choix" role="group" aria-label="Téléphone">
+    <button type="button" data-tel="iphone" aria-pressed="true">iPhone</button>
+    <button type="button" data-tel="android" aria-pressed="false">Android</button>
+  </div>
+
+  <section data-pour="iphone">
+    <div><h2 data-t="tf">1. Installe TestFlight</h2><p class="doux" data-t="tfAide">L’application d’Apple pour les versions d’essai.</p></div>
+    <a class="bouton calme" href="https://apps.apple.com/app/testflight/id899247664" data-t="tfBouton">Ouvrir l’App Store</a>
+  </section>
+  <section data-pour="iphone">
+    <div><h2 data-t="ios">2. Installe Liftora</h2><p class="doux" data-t="iosAide">Reviens sur cette page, puis touche le bouton. TestFlight s’ouvre sur Liftora.</p></div>
+    <a class="bouton" href="https://testflight.apple.com/join/VsV6APSg" data-t="installer">Installer Liftora</a>
+  </section>
+
+  <section data-pour="android" hidden>
+    <div><h2 data-t="apk">1. Télécharge Liftora</h2><p class="doux" data-t="apkAide">Environ 200 Mo&nbsp;: prends le wifi. Il faut Android 8 ou plus récent.</p></div>
+    <a class="bouton" href="https://github.com/VersusSoul/liftora-confidentialite/releases/latest/download/liftora.apk" data-t="telecharger">Télécharger Liftora</a>
+  </section>
+  <section data-pour="android" hidden>
+    <div><h2 data-t="ouvrir">2. Ouvre le fichier</h2><p class="doux" data-t="ouvrirAide">Il est dans tes téléchargements. Si ton téléphone le demande, autorise ton navigateur à installer des applications.</p></div>
+  </section>
+
+  <section id="ami" hidden>
+    <div><h2 data-t="ami">3. Ajoute ton ami</h2><p class="doux" data-t="amiAide">Ouvre Liftora et crée ton compte. Reviens ensuite ici, ou tape ce code dans Social.</p></div>
+    <p class="code" id="code"></p>
+    <a class="bouton" id="ajouter" data-t="ajouter">Ajouter dans Liftora</a>
+    <button type="button" class="bouton calme" id="copier" data-t="copier">Copier le code</button>
+  </section>
+
+  <footer class="doux">
+    <p data-t="premier">Au premier lancement, laisse Liftora ouverte un moment, puis touche «&nbsp;Redémarrer&nbsp;»&nbsp;: tu auras la dernière version.</p>
+    <p><a href="../" data-t="confidentialite">Confidentialité</a></p>
+  </footer>
+</main>
+<script>
+(function () {
+  var TEXTES = {
+    fr: { titreAmi: 'Rejoins-moi sur Liftora', copie: 'Copié' },
+    en: {
+      titre: 'Get Liftora', titreAmi: 'Join me on Liftora', intro: 'Your workouts, your progress and your friends. Free test version.', tf: '1. Install TestFlight', tfAide: 'Apple’s app for test versions.', tfBouton: 'Open the App Store',
+      ios: '2. Install Liftora', iosAide: 'Come back to this page, then tap the button. TestFlight opens on Liftora.', installer: 'Install Liftora', apk: '1. Download Liftora', apkAide: 'About 200 MB, so use Wi-Fi. Needs Android 8 or later.', telecharger: 'Download Liftora',
+      ouvrir: '2. Open the file', ouvrirAide: 'It’s in your downloads. If your phone asks, allow your browser to install apps.', ami: '3. Add your friend', amiAide: 'Open Liftora and create your account. Then come back here, or type this code in Social.', ajouter: 'Add in Liftora',
+      copier: 'Copy the code', copie: 'Copied', premier: 'On first launch, leave Liftora open for a moment, then tap “Restart” to get the latest version.', confidentialite: 'Privacy', telephone: 'Phone' },
+    es: {
+      titre: 'Instala Liftora', titreAmi: 'Únete a mí en Liftora', intro: 'Tus entrenamientos, tu progreso y tus amigos. Versión de prueba, gratuita.', tf: '1. Instala TestFlight', tfAide: 'La aplicación de Apple para las versiones de prueba.', tfBouton: 'Abrir el App Store',
+      ios: '2. Instala Liftora', iosAide: 'Vuelve a esta página y toca el botón. TestFlight se abre en Liftora.', installer: 'Instalar Liftora', apk: '1. Descarga Liftora', apkAide: 'Unos 200 MB: usa el wifi. Necesitas Android 8 o posterior.', telecharger: 'Descargar Liftora',
+      ouvrir: '2. Abre el archivo', ouvrirAide: 'Está en tus descargas. Si tu teléfono lo pide, permite que tu navegador instale aplicaciones.', ami: '3. Añade a tu amigo', amiAide: 'Abre Liftora y crea tu cuenta. Luego vuelve aquí, o escribe este código en Social.', ajouter: 'Añadir en Liftora',
+      copier: 'Copiar el código', copie: 'Copiado', premier: 'La primera vez, deja Liftora abierta un momento y toca «Reiniciar» para tener la última versión.', confidentialite: 'Privacidad', telephone: 'Teléfono' },
+  };
+  var langue = (navigator.language || 'fr').slice(0, 2).toLowerCase(), T = TEXTES[langue] || TEXTES.en, tous = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  if (!TEXTES[langue]) langue = 'en';
+  document.documentElement.lang = langue;
+  tous('[data-t]').forEach(function (e) { var t = T[e.getAttribute('data-t')]; if (t) e.textContent = t; });
+  if (T.telephone) document.querySelector('.choix').setAttribute('aria-label', T.telephone);
+
+  function telephone(t) {
+    tous('[data-tel]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tel') === t)); });
+    tous('[data-pour]').forEach(function (s) { s.hidden = s.getAttribute('data-pour') !== t; });
+  }
+  tous('[data-tel]').forEach(function (b) { b.onclick = function () { telephone(b.getAttribute('data-tel')); }; });
+  telephone(/android/i.test(navigator.userAgent) ? 'android' : 'iphone');
+
+  // Le même code que dans l'application : huit signes, sans voyelle ni 0 ou 1. Tout le reste est ignoré.
+  function lireCode() {
+    var c = location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, ''), bon = /^[BCDFGHJKLMNPQRSTVWXZ2-9]{8}$/.test(c);
+    document.getElementById('ami').hidden = !bon;
+    document.querySelector('h1').textContent = bon ? T.titreAmi : T.titre || 'Installe Liftora';
+    if (!bon) return;
+    document.getElementById('code').textContent = c.slice(0, 4) + ' ' + c.slice(4);
+    document.getElementById('ajouter').href = 'muscuapp://social/ajouter?code=' + c;
+  }
+  window.addEventListener('hashchange', lireCode);
+  lireCode();
+
+  var copier = document.getElementById('copier'), avant = copier.textContent;
+  copier.onclick = function () {
+    var fini = function () { copier.textContent = T.copie; setTimeout(function () { copier.textContent = avant; }, 2000); }, zone = document.getElementById('code');
+    var choisir = function () { var r = document.createRange(); r.selectNodeContents(zone); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { if (document.execCommand('copy')) fini(); } catch (e) {} };
+    if (navigator.clipboard) navigator.clipboard.writeText(zone.textContent).then(fini, choisir); else choisir();
+  };
+})();
+</script>
+</body>
+</html>

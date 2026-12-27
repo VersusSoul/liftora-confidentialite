@@ -16,7 +16,7 @@
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <!--
-  La page que les amis s'envoient. L'adresse finit par #CODE quand elle vient de Social : ce qui suit le # n'est jamais envoyé au serveur.
+  La page que les amis s'envoient. L'adresse finit par #CODE quand elle vient de Social, par #coach=CODE quand un coach invite son élève : ce qui suit le # n'est jamais envoyé au serveur.
   Les deux liens d'installation sont ici et nulle part ailleurs : on les change ici, et les invitations déjà envoyées suivent.
 -->
 <style>
@@ -53,6 +53,13 @@ a { color: var(--lien); }
     <h1 data-t="titre">Installe Liftora</h1>
     <p class="doux" data-t="intro">Tes séances, tes progrès et tes amis. Version d’essai, gratuite.</p>
   </header>
+
+  <section id="coach" hidden>
+    <div><h2 data-t="coach">Tu as déjà Liftora ?</h2><p class="doux" data-t="coachAide">Touche le bouton : tu vois ce que ton coach verra, puis tu acceptes.</p></div>
+    <a class="bouton" id="rejoindre" data-t="rejoindre">Ouvrir dans Liftora</a>
+    <p class="doux" data-t="coachSinon">Sinon, installe-la ci-dessous, puis reviens ici. Tu peux aussi taper ce code dans Profil, «&nbsp;Mon coach&nbsp;».</p>
+    <p class="code" id="codeCoach"></p>
+  </section>
 
   <div class="choix" role="group" aria-label="Téléphone">
     <button type="button" data-tel="iphone" aria-pressed="true">iPhone</button>
@@ -91,16 +98,18 @@ a { color: var(--lien); }
 <script>
 (function () {
   var TEXTES = {
-    fr: { titreAmi: 'Rejoins-moi sur Liftora', copie: 'Copié' },
+    fr: { titreAmi: 'Rejoins-moi sur Liftora', titreCoach: 'Rejoins ton coach', copie: 'Copié' },
     en: {
       titre: 'Get Liftora', titreAmi: 'Join me on Liftora', intro: 'Your workouts, your progress and your friends. Free test version.', tf: '1. Install TestFlight', tfAide: 'Apple’s app for test versions.', tfBouton: 'Open the App Store',
       ios: '2. Install Liftora', iosAide: 'Come back to this page, then tap the button. TestFlight opens on Liftora.', installer: 'Install Liftora', apk: '1. Download Liftora', apkAide: 'About 200 MB, so use Wi-Fi. Needs Android 8 or later.', telecharger: 'Download Liftora',
       ouvrir: '2. Open the file', ouvrirAide: 'It’s in your downloads. If your phone asks, allow your browser to install apps.', ami: '3. Add your friend', amiAide: 'Open Liftora and create your account. Then come back here, or type this code in Social.', ajouter: 'Add in Liftora',
+      titreCoach: 'Join your coach', coach: 'Already have Liftora?', coachAide: 'Tap the button: you see what your coach will see, then you accept.', rejoindre: 'Open in Liftora', coachSinon: 'If not, install it below, then come back here. You can also type this code in Profile, “My coach”.',
       copier: 'Copy the code', copie: 'Copied', premier: 'On first launch, leave Liftora open for a moment, then tap “Restart” to get the latest version.', confidentialite: 'Privacy', telephone: 'Phone' },
     es: {
       titre: 'Instala Liftora', titreAmi: 'Únete a mí en Liftora', intro: 'Tus entrenamientos, tu progreso y tus amigos. Versión de prueba, gratuita.', tf: '1. Instala TestFlight', tfAide: 'La aplicación de Apple para las versiones de prueba.', tfBouton: 'Abrir el App Store',
       ios: '2. Instala Liftora', iosAide: 'Vuelve a esta página y toca el botón. TestFlight se abre en Liftora.', installer: 'Instalar Liftora', apk: '1. Descarga Liftora', apkAide: 'Unos 200 MB: usa el wifi. Necesitas Android 8 o posterior.', telecharger: 'Descargar Liftora',
       ouvrir: '2. Abre el archivo', ouvrirAide: 'Está en tus descargas. Si tu teléfono lo pide, permite que tu navegador instale aplicaciones.', ami: '3. Añade a tu amigo', amiAide: 'Abre Liftora y crea tu cuenta. Luego vuelve aquí, o escribe este código en Social.', ajouter: 'Añadir en Liftora',
+      titreCoach: 'Únete a tu coach', coach: '¿Ya tienes Liftora?', coachAide: 'Toca el botón: ves lo que verá tu coach y luego aceptas.', rejoindre: 'Abrir en Liftora', coachSinon: 'Si no, instálala aquí abajo y vuelve a esta página. También puedes escribir este código en Perfil, «Mi coach».',
       copier: 'Copiar el código', copie: 'Copiado', premier: 'La primera vez, deja Liftora abierta un momento y toca «Reiniciar» para tener la última versión.', confidentialite: 'Privacidad', telephone: 'Teléfono' },
   };
   var langue = (navigator.language || 'fr').slice(0, 2).toLowerCase(), T = TEXTES[langue] || TEXTES.en, tous = function (s) { return [].slice.call(document.querySelectorAll(s)); };
@@ -118,7 +127,17 @@ a { color: var(--lien); }
 
   // Le même code que dans l'application : huit signes, sans voyelle ni 0 ou 1. Tout le reste est ignoré.
   function lireCode() {
-    var c = location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, ''), bon = /^[BCDFGHJKLMNPQRSTVWXZ2-9]{8}$/.test(c);
+    // Un coach : huit signes, sans 0, O, 1 ni I
+    var k = (/^#coach=([^&]+)$/i.exec(location.hash) || [])[1], cc = (k || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), coach = /^[A-HJ-NP-Z2-9]{8}$/.test(cc);
+    document.getElementById('coach').hidden = !coach;
+    if (coach) {
+      document.getElementById('ami').hidden = true;
+      document.querySelector('h1').textContent = T.titreCoach;
+      document.getElementById('codeCoach').textContent = cc.slice(0, 4) + ' ' + cc.slice(4);
+      document.getElementById('rejoindre').href = 'muscuapp://mon-coach?code=' + cc;
+      return;
+    }
+    var c = (k ? '' : location.hash.slice(1)).toUpperCase().replace(/[^A-Z0-9]/g, ''), bon = /^[BCDFGHJKLMNPQRSTVWXZ2-9]{8}$/.test(c);
     document.getElementById('ami').hidden = !bon;
     document.querySelector('h1').textContent = bon ? T.titreAmi : T.titre || 'Installe Liftora';
     if (!bon) return;
